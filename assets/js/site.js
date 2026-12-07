@@ -285,10 +285,29 @@
      the same film, so nothing is missing from the page. It also stops
      playing whenever it scrolls off screen: there is no reason to decode
      video nobody is looking at.
+
+     Which film it is changes between visits: data/hero.js holds the shots
+     that qualify and one is drawn at random. Only one of them is ever
+     fetched, because the video is preload="none" and the src is set before
+     anything asks for it. The markup already carries the first shot, so a
+     reader without JavaScript gets that one rather than nothing.
      ---------------------------------------------------------------- */
   function film() {
     var v = document.querySelector("[data-film]");
     if (!v) return;
+
+    /* A different one each visit. Leaving the markup's own shot alone when
+       it wins is not a micro-optimisation: the poster in the HTML has
+       already been requested by the time this runs, so swapping it costs a
+       second image. One visit in three pays nothing. */
+    var shots = (window.HERO_DATA && window.HERO_DATA.shots) || [];
+    if (shots.length > 1) {
+      var pick = shots[Math.floor(Math.random() * shots.length)];
+      if (pick && pick.src && pick.src !== v.getAttribute("src")) {
+        v.setAttribute("src", pick.src);
+        if (pick.poster) v.setAttribute("poster", pick.poster);
+      }
+    }
 
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     var conn = navigator.connection || {};

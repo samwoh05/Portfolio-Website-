@@ -21,6 +21,7 @@ privacy.html        Privacy notice
 data/gallery.js     ← the photos and videos you edit
 data/projects.js    ← the projects you edit
 data/learning.js    ← the courses and their certificates
+data/hero.js        ← the films that can open the page
 
 assets/css/site.css   All styling, both themes
 assets/css/fonts.css  The three self-hosted faces
@@ -143,14 +144,15 @@ run to clamp(2.5rem, 9.6vw, 7.4rem). Running text 15px / 1.7.
 
 | | |
 |---|---|
-| The film | 4s of the Joo Chiat film, folded back on itself to 7.9s — the terracotta shophouse corner, camera orbiting slowly right |
-| Why that shot | One continuous take, 83.55s–90.52s, so there is no cut behind the headline. The movement is in the right half and the left third is dark red wall at about 54/255 — white type sits on it without a heavier scrim. No on-screen text, no faces. The terracotta is the same family as the page's tungsten, so the film reads as part of the palette rather than a picture behind it |
-| Weight | `street-loop.mp4` **96 KB**, 1280×720, 24fps, silent, 7.9s · poster 71 KB |
-| Cut from | The Joo Chiat master, 84.2s–88.2s. Cut from the master rather than from `assets/video/joo-chiat.mp4`, so the loop is not a re-compression of an already-compressed copy |
+| The films | **Three**, drawn at random per visit from `data/hero.js`. Each is 4s of the Joo Chiat master folded back on itself to 7.9s: the **terracotta corner** (84.2s, orbiting right), the **blue shutters** (134.3s, panning off a grey party wall) and the **mural block** (91.3s, orbiting right) |
+| Why those three | Of the **30 shots** in the master, three pass all four tests: one continuous take, so there is no cut behind the headline; a left third under about 95/255, so white type sits on it without a heavier scrim; no shop signage or title card, which read as a watermark; and nobody's face. The left thirds measure 54, 51 and 80 out of 255. The iconic yellow-and-blue row fails the last test — there is an identifiable passer-by exactly where the headline sits |
+| Weight | 88–98 KB each, 1280×720, 24fps, silent · posters 68–79 KB. **One of each loads per visit**, not all three: the video is `preload="none"` and `site.js` sets the `src` before anything asks for it |
+| The cost of rotating | The poster written into the markup has already been requested by the time the pick happens, so two visits in three fetch a second poster, about 70 KB. Leaving the markup's own shot alone when it wins is what makes the third visit free |
+| Cut from | The master, not `assets/video/joo-chiat.mp4`, so the loops are not re-compressions of an already-compressed copy |
 | The scrim | The page's own ground, not black, so type keeps its contrast in both themes. Drawn twice: a 95deg wash on wide screens, and on narrow ones the film keeps the top while the ground comes up solid under everything readable |
 | Playback | No `autoplay` attribute — `site.js` starts it, and only when the reader has not asked for less motion and is not on a metered connection. It pauses off-screen |
 | The control | A **Play film / Pause film** button in the credit strip, labelled by what the film is actually doing — so a reader who simply doesn't want motion can stop it without changing an OS setting, and one whose browser refused autoplay can start it. A film the reader paused stays paused when it scrolls back |
-| Without JS | The poster frame, which is a still from the same shot |
+| Without JS | The poster frame of the shot written into the markup — `hero-corner`, which is why the first entry in `data/hero.js` has to stay in step with it |
 
 ### Motion
 
@@ -541,25 +543,33 @@ credential. Save it to `assets/img/certs/` as WebP at about 900px wide.
 
 ## Changing the hero film
 
-The hero plays `assets/video/street-loop.mp4`: four seconds of the terracotta
-shophouse corner at 84.2s in the Joo Chiat master, where the camera orbits
-slowly right. Pick a new one the same way — a single continuous shot, because a
-cut behind the headline reads as a glitch, with the movement in the right half,
-no on-screen text, and no blown highlights in the left third where the type
-sits. That left third measures about 54/255 here, which is what lets white
-headline type sit on it without a heavier scrim.
+The hero draws one of three films at random on each visit. They live in
+`data/hero.js`, and the one written into `index.html` is the fallback a reader
+without JavaScript gets — keep it in step with the first entry in that file.
 
-Check the shot is continuous before trusting it:
+Every shot has to pass four tests before it earns a place. Of the thirty shots
+in the master, three do:
+
+| Test | Why |
+|---|---|
+| One continuous take | A cut behind the headline reads as a glitch |
+| Left third under ~95/255 | The headline sits there in white, and the scrim is already doing enough |
+| No writing in frame | Shop signage and the film's own title card read as a watermark |
+| Nobody's face | Half the master is faces. They are not this page's to publish |
+
+Find the shot boundaries before trusting a range — never eyeball it:
 
 ```bash
 FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
-"$FF" -nostats -ss 78 -t 20 -i source/video/YOUR.mov \
+"$FF" -nostats -i source/video/YOUR.mov \
   -vf "select='gt(scene,0.25)',showinfo" -an -f null -
 ```
 
-Then cut it, and fold it back on itself so it loops without a jump:
+Then cut inside one of those takes, fold it back on itself so it loops without
+a jump, and take the poster from the finished loop's own first frame:
 
 ```bash
+NAME=hero-corner
 "$FF" -ss 84.2 -t 4.0 -i source/video/YOUR.mov -an \
   -vf "scale=1280:-2,fps=24" -c:v libx264 -crf 28 -preset slow \
   -pix_fmt yuv420p -movflags +faststart /tmp/cut.mp4
@@ -568,21 +578,24 @@ Then cut it, and fold it back on itself so it loops without a jump:
   "[0:v]split[a][b];[b]reverse,trim=start_frame=1:end_frame=95,\
    setpts=PTS-STARTPTS[r];[a][r]concat=n=2:v=1[v]" -map "[v]" -an \
   -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p \
-  -movflags +faststart assets/video/street-loop.mp4
+  -movflags +faststart assets/video/$NAME.mp4
 
-"$FF" -i assets/video/street-loop.mp4 -frames:v 1 -q:v 4 \
-  assets/video/street-loop.jpg
+"$FF" -i assets/video/$NAME.mp4 -frames:v 1 -q:v 4 assets/video/$NAME.jpg
 ```
 
-The palindrome is close to free: the reversed half is the same pictures in the
-other order, so it compresses against the forward half and the file grew from
-97,401 to 98,209 bytes — **0.8%** for twice the running time and a loop point
-you cannot see. Trimming one frame off each end of the reversed half is what
-stops the pivot and the loop point stuttering on a repeated frame.
+Four seconds at 24fps is 96 frames, which is where `end_frame=95` comes from;
+change the duration and that number changes with it. Trimming one frame off
+each end of the reversed half is what stops the pivot and the loop point
+stuttering on a repeated frame.
 
-Take the poster from the finished loop's own first frame, not from the master,
-or the still a visitor sees before it plays will be a different picture from the
-one that starts.
+The palindrome is close to free. The reversed half is the same pictures in the
+other order, so it compresses against the forward half — the terracotta corner
+went from 97,401 to 98,209 bytes, **0.8%** for twice the running time and a
+loop point you cannot see.
+
+Adding a fourth shot is one entry in `data/hero.js` and nothing else. Removing
+all but one turns the rotation off by itself: `site.js` only picks when there
+is more than one to pick from.
 
 The video is not cache-stamped — `tools/bump-cache.py` only fingerprints CSS,
 JS and the data files. GitHub Pages serves it with `max-age=600`, so a returning

@@ -24,9 +24,9 @@
 try{var t=localStorage.getItem("sy-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dmsans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=c16629a9">
-<link rel="stylesheet" href="assets/css/site.css?v=c16629a9">
-<link rel="stylesheet" href="assets/css/print.css?v=c16629a9" media="print">
+<link rel="stylesheet" href="assets/css/fonts.css?v=f8ac5f15">
+<link rel="stylesheet" href="assets/css/site.css?v=f8ac5f15">
+<link rel="stylesheet" href="assets/css/print.css?v=f8ac5f15" media="print">
 </head>
 <body class="is-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -105,10 +105,13 @@ try{var t=localStorage.getItem("sy-theme");if(t)document.documentElement.setAttr
      EDIT THE STATUS LINE so it says what is actually true this month. To add
      a CV, drop the PDF at assets/cv.pdf and uncomment the third button. -->
 <section class="hero hero--reel" data-cue="Cold open">
+  <!-- One of the shots in data/hero.js, drawn at random by site.js. The one
+       written here is the fallback a reader without JavaScript gets, so it
+       has to stay in step with the first entry in that file. -->
   <div class="hero__film" aria-hidden="true">
     <video data-film
-           poster="assets/video/street-loop.jpg"
-           src="assets/video/street-loop.mp4"
+           poster="assets/video/hero-corner.jpg"
+           src="assets/video/hero-corner.mp4"
            muted loop playsinline preload="none"></video>
   </div>
 
@@ -406,19 +409,20 @@ try{var t=localStorage.getItem("sy-theme");if(t)document.documentElement.setAttr
 </footer>
 
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
-<script src="assets/js/theme.js?v=c16629a9"></script>
-<script src="assets/js/transition.js?v=c16629a9"></script>
-<script src="assets/js/site.js?v=c16629a9"></script>
-<script src="data/gallery.js?v=c16629a9"></script>
-<script src="data/projects.js?v=c16629a9"></script>
-<script src="data/learning.js?v=c16629a9"></script>
-<script src="assets/js/gallery.js?v=c16629a9"></script>
-<script src="assets/js/ring.js?v=c16629a9"></script>
-<script src="assets/js/split.js?v=c16629a9"></script>
-<script src="assets/js/decrypt.js?v=c16629a9"></script>
-<script src="assets/js/folder.js?v=c16629a9"></script>
-<script src="assets/js/projects.js?v=c16629a9"></script>
-<script src="assets/js/learning.js?v=c16629a9"></script>
-<script src="assets/js/desk.js?v=c16629a9"></script>
+<script src="assets/js/theme.js?v=f8ac5f15"></script>
+<script src="assets/js/transition.js?v=f8ac5f15"></script>
+<script src="data/hero.js?v=f8ac5f15"></script>
+<script src="assets/js/site.js?v=f8ac5f15"></script>
+<script src="data/gallery.js?v=f8ac5f15"></script>
+<script src="data/projects.js?v=f8ac5f15"></script>
+<script src="data/learning.js?v=f8ac5f15"></script>
+<script src="assets/js/gallery.js?v=f8ac5f15"></script>
+<script src="assets/js/ring.js?v=f8ac5f15"></script>
+<script src="assets/js/split.js?v=f8ac5f15"></script>
+<script src="assets/js/decrypt.js?v=f8ac5f15"></script>
+<script src="assets/js/folder.js?v=f8ac5f15"></script>
+<script src="assets/js/projects.js?v=f8ac5f15"></script>
+<script src="assets/js/learning.js?v=f8ac5f15"></script>
+<script src="assets/js/desk.js?v=f8ac5f15"></script>
 </body>
 </html>
