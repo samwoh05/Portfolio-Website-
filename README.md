@@ -144,15 +144,16 @@ run to clamp(2.5rem, 9.6vw, 7.4rem). Running text 15px / 1.7.
 
 | | |
 |---|---|
-| The films | **Three**, drawn at random per visit from `data/hero.js`. Each is 4s of the Joo Chiat master folded back on itself to 7.9s: the **terracotta corner** (84.2s, orbiting right), the **blue shutters** (134.3s, panning off a grey party wall) and the **mural block** (91.3s, orbiting right) |
-| Why those three | Of the **30 shots** in the master, three pass all four tests: one continuous take, so there is no cut behind the headline; a left third under about 95/255, so white type sits on it without a heavier scrim; no shop signage or title card, which read as a watermark; and nobody's face. The left thirds measure 54, 51 and 80 out of 255. The iconic yellow-and-blue row fails the last test — there is an identifiable passer-by exactly where the headline sits |
-| Weight | 88–98 KB each, 1280×720, 24fps, silent · posters 68–79 KB. **One of each loads per visit**, not all three: the video is `preload="none"` and `site.js` sets the `src` before anything asks for it |
-| The cost of rotating | The poster written into the markup has already been requested by the time the pick happens, so two visits in three fetch a second poster, about 70 KB. Leaving the markup's own shot alone when it wins is what makes the third visit free |
-| Cut from | The master, not `assets/video/joo-chiat.mp4`, so the loops are not re-compressions of an already-compressed copy |
+| The reel | One 12s file, `hero-reel.mp4`: **three shots** of the Joo Chiat master that dissolve into one another and loop. The **terracotta corner** (84.2s, orbiting right), the **blue shutters** (134.3s, panning off a grey party wall) and the **mural block** (91.3s, orbiting right) |
+| Each shot holds | **3.4s** on its own, plus a 0.6s dissolve either side. Three × 4.0s = the 12s loop |
+| Why dissolve, not cut | A cut behind the headline reads as a glitch — the whole reason each shot is a single continuous take. Having avoided cuts inside a shot, it would be odd to put two hard ones between them |
+| Why those three | Of the **30 shots** in the master, three pass all four tests: one continuous take; a left third under about 95/255, so white type sits on it without a heavier scrim; no shop signage or title card, which read as a watermark; and nobody's face. The left thirds measure 54, 51 and 80 out of 255. The iconic yellow-and-blue row fails the last test — there is an identifiable passer-by exactly where the headline sits |
+| Weight | 1280×720, 24fps, silent. Three scenes and two dissolves cost roughly three times one shot, and dissolves are expensive to encode: see the recipe below for the quality that was settled on and why |
+| Cut from | The master, not `assets/video/joo-chiat.mp4`, so the reel is not a re-compression of an already-compressed copy. Built in one pass, so the dissolves are not a second generation either |
 | The scrim | The page's own ground, not black, so type keeps its contrast in both themes. Drawn twice: a 95deg wash on wide screens, and on narrow ones the film keeps the top while the ground comes up solid under everything readable |
 | Playback | No `autoplay` attribute — `site.js` starts it, and only when the reader has not asked for less motion and is not on a metered connection. It pauses off-screen |
 | The control | A **Play film / Pause film** button in the credit strip, labelled by what the film is actually doing — so a reader who simply doesn't want motion can stop it without changing an OS setting, and one whose browser refused autoplay can start it. A film the reader paused stays paused when it scrolls back |
-| Without JS | The poster frame of the shot written into the markup — `hero-corner`, which is why the first entry in `data/hero.js` has to stay in step with it |
+| Without JS | The poster frame, which is the reel's own first frame — the terracotta corner |
 
 ### Motion
 
