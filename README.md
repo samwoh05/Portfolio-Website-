@@ -316,8 +316,10 @@ bottom, because a dead end should be worth landing on.
 | Cameras | Sony A7 III 23 · Canon R50 9 · iPhone 17 Pro Max 4 · Digital Camera 2 · iPhone 12 Pro 1 |
 | Item fields | `type, group, src, poster, w, h, camera, lens, edit, alt` |
 | Projects | S.O.N.I.C (2024) · NYP Open House (2024) · Mini Python Games (2025) · This Portfolio (2026) |
-| Courses | One, real: *Digital Marketing Tools and Techniques*, Simplilearn SkillUp, June 2026, certificate 10333384. The card shows the certificate itself and links to it |
-| Still to write | The `took` line on that card — one sentence on what the course changed about how you read something ordinary. The card renders without it; a placeholder marked `draft: true` would render with a dashed edge and a "To fill in" chip |
+| Courses | Three, all real and all carrying the certificate itself: *Marketing and Consumer Behaviour*, Alison, CPD certified, December 2026, no. 3772-60010941 — *Responders Plus Programme (In-Person)*, Singapore Civil Defence Force, September 2026 — *Digital Marketing Tools and Techniques*, Simplilearn SkillUp, June 2026, no. 10333384 |
+| Verification | Two of the three link to the issuer's own check: `alison.com/verify/1b76f4bc73` and the SCDF e-letter on `letters.gov.sg`. A reader confirms those without taking the picture on trust. The Simplilearn card links to LinkedIn |
+| Worth a look | The SCDF certificate is emergency response, not marketing, and it sits in a section called *Learning the market*. It is a real credential and it is recent, but it is the one card on the rail that does not answer the heading above it |
+| Still to write | The `took` line on **all three** cards — one sentence each on what the course changed about how you read something ordinary. The cards render without it; a placeholder marked `draft: true` would render with a dashed edge and a "To fill in" chip |
 
 ### Media
 
@@ -327,12 +329,24 @@ bottom, because a dead end should be worth landing on.
 | Holy Land Trip '23 | 0:31 | 268.5 MB | 7.5 MB |
 | Hero loop (cut from Joo Chiat) | 0:04 | — | 179 KB |
 
-The certificate is `assets/img/certs/digital-marketing-simplilearn.webp`, 900×627,
-**31 KB** — cropped out of a PDF-viewer screenshot, with the viewer's title chip
-and its fullscreen button painted out against the flat areas they covered.
+The certificates live in `assets/img/certs/`, each about 31 KB and 900px on its
+long edge: `marketing-consumer-behaviour-alison.webp` (900×636) and
+`responders-plus-scdf.webp` (637×900), both rendered straight from the issued
+PDF — the SCDF one cropped to its own red rule, which drops the LetterSG footer
+— and `digital-marketing-simplilearn.webp` (900×627), cropped out of a
+PDF-viewer screenshot with the viewer's title chip and fullscreen button painted
+out against the flat areas they covered.
+
+Issuers do not agree on paper. Two of these are landscape and the SCDF one is
+portrait, so `.course__shot` is a fixed **7:5** frame with the picture fitted
+inside rather than cropped: near enough to A4 landscape that those two fill it
+edge to edge, and the odd one out is pillarboxed. Left to their own
+proportions the portrait card ran to twice the height of the others and
+dragged every card in the row up to match it. Measured after: three cards,
+386px each on desktop, 209px frames.
 
 Photographs: 37 WebP in `assets/gallery/`, 2.6 MB in total. `assets/img/`
-holds 20 files, 2.2 MB — the About photo, the share card, the certificate,
+holds 22 files, 2.2 MB — the About photo, the share card, three certificates,
 four covers and ten project stills. The first four frames load eagerly and the rest
 lazily; every frame carries its own aspect ratio so nothing jumps as it arrives.
 
@@ -501,18 +515,22 @@ picture of the certificate itself:
 
 ```js
 {
-  "issuer": "Simplilearn SkillUp",
-  "title":  "Digital Marketing Tools and Techniques",
-  "done":   "June 2026",
-  "code":   "10333384",
-  "href":   "https://www.linkedin.com/in/…/recent-activity/documents/",
-  "cover":  "assets/img/certs/digital-marketing-simplilearn.webp",
+  "issuer": "Alison · CPD Certified",
+  "title":  "Marketing and Consumer Behaviour",
+  "done":   "December 2026",
+  "code":   "3772-60010941",
+  "href":   "https://alison.com/verify/1b76f4bc73",
+  "cover":  "assets/img/certs/marketing-consumer-behaviour-alison.webp",
+  "w": 900, "h": 636,
   "alt":    "What the certificate says, for anyone who can't see it",
   "took":   "One sentence on what it changed about how you read something ordinary."
 }
 ```
 
-`took` is the field that matters and the one that is still empty. A list of
+Prefer an issuer's own verification page for `href` when the certificate carries
+one. A picture can be made; a verification page has to be true.
+
+`took` is the field that matters and the one that is still empty on both cards. A list of
 course names proves attendance; that line proves thinking. The card renders
 fine without it, so it can wait until the sentence is true.
 

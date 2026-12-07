@@ -9,7 +9,9 @@
      title    required. The course as it is actually named on the certificate.
      done     the month you finished it, e.g. "June 2026".
      code     the certificate number, if it carries one. Printed in the foot.
-     href     link to the certificate. Leave it out and no link is shown.
+     href     link to the certificate. An issuer's own verification page is
+              the strongest kind, because a reader can check it without
+              taking the picture on trust. Leave it out and no link shows.
      cover    a picture of the certificate itself. Crop the viewer's chrome
               off first — the page shows it at about 520px wide.
      w, h     the image's pixel size. They reserve its space while it loads,
@@ -26,6 +28,27 @@
 */
 window.LEARNING_DATA = {
   "items": [
+    {
+      "issuer": "Alison · CPD Certified",
+      "title": "Marketing and Consumer Behaviour",
+      "done": "December 2026",
+      "code": "3772-60010941",
+      "href": "https://alison.com/verify/1b76f4bc73",
+      "cover": "assets/img/certs/marketing-consumer-behaviour-alison.webp",
+      "w": 900,
+      "h": 636,
+      "alt": "Alison certificate: Marketing and Consumer Behaviour, awarded to Yee Zheng Xi Samuel on 2 December 2026, CPD certified, certificate number 3772-60010941"
+    },
+    {
+      "issuer": "Singapore Civil Defence Force",
+      "title": "Responders Plus Programme (In-Person)",
+      "done": "September 2026",
+      "href": "https://letters.gov.sg/sxqsn-rcegu-ckilf-bzgyu",
+      "cover": "assets/img/certs/responders-plus-scdf.webp",
+      "w": 637,
+      "h": 900,
+      "alt": "Singapore Civil Defence Force certificate of participation: Responders Plus Programme, In-Person, awarded to Yee Zheng Xi Samuel on 29 September 2026, valid for two years"
+    },
     {
       "issuer": "Simplilearn SkillUp",
       "title": "Digital Marketing Tools and Techniques",
