@@ -143,10 +143,10 @@ run to clamp(2.5rem, 9.6vw, 7.4rem). Running text 15px / 1.7.
 
 | | |
 |---|---|
-| The film | 3.85s of the Joo Chiat film — the shophouse row, people crossing |
-| Why that shot | One continuous take. A 7s cut had a camera change behind the headline; an earlier start caught the film's own title card, which read as a watermark |
-| Weight | `street-loop.mp4` **179 KB**, 1280×720, 24fps, silent · poster 134 KB |
-| Cut from | `assets/video/joo-chiat.mp4`, 16.95s–20.80s |
+| The film | 4s of the Joo Chiat film, folded back on itself to 7.9s — the terracotta shophouse corner, camera orbiting slowly right |
+| Why that shot | One continuous take, 83.55s–90.52s, so there is no cut behind the headline. The movement is in the right half and the left third is dark red wall at about 54/255 — white type sits on it without a heavier scrim. No on-screen text, no faces. The terracotta is the same family as the page's tungsten, so the film reads as part of the palette rather than a picture behind it |
+| Weight | `street-loop.mp4` **96 KB**, 1280×720, 24fps, silent, 7.9s · poster 71 KB |
+| Cut from | The Joo Chiat master, 84.2s–88.2s. Cut from the master rather than from `assets/video/joo-chiat.mp4`, so the loop is not a re-compression of an already-compressed copy |
 | The scrim | The page's own ground, not black, so type keeps its contrast in both themes. Drawn twice: a 95deg wash on wide screens, and on narrow ones the film keeps the top while the ground comes up solid under everything readable |
 | Playback | No `autoplay` attribute — `site.js` starts it, and only when the reader has not asked for less motion and is not on a metered connection. It pauses off-screen |
 | The control | A **Play film / Pause film** button in the credit strip, labelled by what the film is actually doing — so a reader who simply doesn't want motion can stop it without changing an OS setting, and one whose browser refused autoplay can start it. A film the reader paused stays paused when it scrolls back |
@@ -541,23 +541,52 @@ credential. Save it to `assets/img/certs/` as WebP at about 900px wide.
 
 ## Changing the hero film
 
-The hero plays `assets/video/street-loop.mp4`. To cut a new one, pick a single
-continuous shot — a cut behind the headline reads as a glitch — with the
-movement in the right half, no on-screen text, and no blown highlights in the
-left third where the type sits:
+The hero plays `assets/video/street-loop.mp4`: four seconds of the terracotta
+shophouse corner at 84.2s in the Joo Chiat master, where the camera orbits
+slowly right. Pick a new one the same way — a single continuous shot, because a
+cut behind the headline reads as a glitch, with the movement in the right half,
+no on-screen text, and no blown highlights in the left third where the type
+sits. That left third measures about 54/255 here, which is what lets white
+headline type sit on it without a heavier scrim.
+
+Check the shot is continuous before trusting it:
 
 ```bash
 FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
-"$FF" -ss 16.95 -t 3.85 -i source/video/YOUR.mov -an \
-  -vf "scale=1280:-2,fps=24" -c:v libx264 -crf 28 -preset slow \
-  -pix_fmt yuv420p -movflags +faststart assets/video/street-loop.mp4
-"$FF" -ss 17.1 -i source/video/YOUR.mov -frames:v 1 -vf "scale=1280:-2" \
-  -q:v 5 assets/video/street-loop.jpg
+"$FF" -nostats -ss 78 -t 20 -i source/video/YOUR.mov \
+  -vf "select='gt(scene,0.25)',showinfo" -an -f null -
 ```
 
-Keep the poster from the same shot as the loop's first frame, or the still a
-visitor sees before it plays will be a different picture from the one that
-starts.
+Then cut it, and fold it back on itself so it loops without a jump:
+
+```bash
+"$FF" -ss 84.2 -t 4.0 -i source/video/YOUR.mov -an \
+  -vf "scale=1280:-2,fps=24" -c:v libx264 -crf 28 -preset slow \
+  -pix_fmt yuv420p -movflags +faststart /tmp/cut.mp4
+
+"$FF" -i /tmp/cut.mp4 -filter_complex \
+  "[0:v]split[a][b];[b]reverse,trim=start_frame=1:end_frame=95,\
+   setpts=PTS-STARTPTS[r];[a][r]concat=n=2:v=1[v]" -map "[v]" -an \
+  -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p \
+  -movflags +faststart assets/video/street-loop.mp4
+
+"$FF" -i assets/video/street-loop.mp4 -frames:v 1 -q:v 4 \
+  assets/video/street-loop.jpg
+```
+
+The palindrome is close to free: the reversed half is the same pictures in the
+other order, so it compresses against the forward half and the file grew from
+97,401 to 98,209 bytes — **0.8%** for twice the running time and a loop point
+you cannot see. Trimming one frame off each end of the reversed half is what
+stops the pivot and the loop point stuttering on a repeated frame.
+
+Take the poster from the finished loop's own first frame, not from the master,
+or the still a visitor sees before it plays will be a different picture from the
+one that starts.
+
+The video is not cache-stamped — `tools/bump-cache.py` only fingerprints CSS,
+JS and the data files. GitHub Pages serves it with `max-age=600`, so a returning
+visitor picks up a replacement within ten minutes rather than instantly.
 
 ## Video
 
