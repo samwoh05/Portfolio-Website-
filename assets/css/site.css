@@ -3860,13 +3860,12 @@ body.is-home .chrome__social { bottom: calc(var(--gutter) + 58px); }
    clickable — and it is hidden from screen readers and from the tab order,
    because the "Certificate" link underneath already says where it goes. */
 /* One frame, whatever shape the certificate is. Issuers do not agree on
-   paper: two of these are landscape and the SCDF one is portrait, and left to
-   their own proportions the portrait card would run twice the height of the
-   others and drag every card in the row up to match it. So the frame is fixed
-   at 7:5 — near enough to A4 landscape that those fill it edge to edge — and
-   the odd one out is fitted inside rather than cropped. A certificate is
-   evidence; cutting the date or the issuer's name off it to make a tidier
-   grid would be the wrong trade. */
+   paper — a portrait certificate dropped into a row of landscape ones runs to
+   twice their height and drags every card beside it up to match. So the frame
+   is fixed at 7:5, near enough to A4 landscape that the usual ones fill it
+   edge to edge, and anything a different shape is fitted inside rather than
+   cropped. A certificate is evidence; cutting the date or the issuer's name
+   off it to make a tidier grid would be the wrong trade. */
 .course__shot {
   display: block;
   overflow: hidden;

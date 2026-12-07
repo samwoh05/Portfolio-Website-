@@ -40,16 +40,6 @@ window.LEARNING_DATA = {
       "alt": "Alison certificate: Marketing and Consumer Behaviour, awarded to Yee Zheng Xi Samuel on 2 December 2026, CPD certified, certificate number 3772-60010941"
     },
     {
-      "issuer": "Singapore Civil Defence Force",
-      "title": "Responders Plus Programme (In-Person)",
-      "done": "September 2026",
-      "href": "https://letters.gov.sg/sxqsn-rcegu-ckilf-bzgyu",
-      "cover": "assets/img/certs/responders-plus-scdf.webp",
-      "w": 637,
-      "h": 900,
-      "alt": "Singapore Civil Defence Force certificate of participation: Responders Plus Programme, In-Person, awarded to Yee Zheng Xi Samuel on 29 September 2026, valid for two years"
-    },
-    {
       "issuer": "Simplilearn SkillUp",
       "title": "Digital Marketing Tools and Techniques",
       "done": "June 2026",
