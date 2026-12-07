@@ -21,7 +21,6 @@ privacy.html        Privacy notice
 data/gallery.js     ← the photos and videos you edit
 data/projects.js    ← the projects you edit
 data/learning.js    ← the courses and their certificates
-data/hero.js        ← the films that can open the page
 
 assets/css/site.css   All styling, both themes
 assets/css/fonts.css  The three self-hosted faces
@@ -544,9 +543,15 @@ credential. Save it to `assets/img/certs/` as WebP at about 900px wide.
 
 ## Changing the hero film
 
-The hero draws one of three films at random on each visit. They live in
-`data/hero.js`, and the one written into `index.html` is the fallback a reader
-without JavaScript gets — keep it in step with the first entry in that file.
+The hero is one 12-second file, `assets/video/hero-reel.mp4`: three shots of
+the Joo Chiat master that dissolve into one another and loop. Each holds
+**3.4s** on its own with a 0.6s dissolve either side, so three × 4.0s makes
+the 12s loop.
+
+One file rather than three, because three would mean a change of shot waiting
+on a download. And dissolves rather than cuts, because a cut behind the
+headline reads as a glitch — the same reason each shot has to be a single
+continuous take.
 
 Every shot has to pass four tests before it earns a place. Of the thirty shots
 in the master, three do:
@@ -566,37 +571,49 @@ FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
   -vf "select='gt(scene,0.25)',showinfo" -an -f null -
 ```
 
-Then cut inside one of those takes, fold it back on itself so it loops without
-a jump, and take the poster from the finished loop's own first frame:
+Then build the reel in one pass. Each shot is cut **4.6s** long — 3.4s of solo
+plus the 0.6s it spends fading in and the 0.6s fading out — and the first shot
+appears twice so the wrap is a dissolve like every other change:
 
 ```bash
-NAME=hero-corner
-"$FF" -ss 84.2 -t 4.0 -i source/video/YOUR.mov -an \
-  -vf "scale=1280:-2,fps=24" -c:v libx264 -crf 28 -preset slow \
-  -pix_fmt yuv420p -movflags +faststart /tmp/cut.mp4
+"$FF" -ss 84.2 -t 4.6 -i source/video/YOUR.mov \
+      -ss 134.3 -t 4.6 -i source/video/YOUR.mov \
+      -ss 91.3 -t 4.6 -i source/video/YOUR.mov \
+      -ss 84.2 -t 4.6 -i source/video/YOUR.mov \
+  -filter_complex "[0:v]scale=1280:-2,fps=24,setsar=1[a];\
+                   [1:v]scale=1280:-2,fps=24,setsar=1[b];\
+                   [2:v]scale=1280:-2,fps=24,setsar=1[c];\
+                   [3:v]scale=1280:-2,fps=24,setsar=1[d];\
+                   [a][b]xfade=transition=fade:duration=0.6:offset=4.0[x1];\
+                   [x1][c]xfade=transition=fade:duration=0.6:offset=8.0[x2];\
+                   [x2][d]xfade=transition=fade:duration=0.6:offset=12.0[x3];\
+                   [x3]trim=start=0.6:end=12.6,setpts=PTS-STARTPTS[v]" \
+  -map "[v]" -an -c:v libx264 -crf 30 -preset slow -pix_fmt yuv420p \
+  -movflags +faststart assets/video/hero-reel.mp4
 
-"$FF" -i /tmp/cut.mp4 -filter_complex \
-  "[0:v]split[a][b];[b]reverse,trim=start_frame=1:end_frame=95,\
-   setpts=PTS-STARTPTS[r];[a][r]concat=n=2:v=1[v]" -map "[v]" -an \
-  -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p \
-  -movflags +faststart assets/video/$NAME.mp4
-
-"$FF" -i assets/video/$NAME.mp4 -frames:v 1 -q:v 4 assets/video/$NAME.jpg
+"$FF" -i assets/video/hero-reel.mp4 -frames:v 1 -q:v 4 \
+  assets/video/hero-reel.jpg
 ```
 
-Four seconds at 24fps is 96 frames, which is where `end_frame=95` comes from;
-change the duration and that number changes with it. Trimming one frame off
-each end of the reversed half is what stops the pivot and the loop point
-stuttering on a repeated frame.
+**Why the trim.** The chain runs 16.6s and the fourth clip is the first one
+again. Cutting `[0.6, 12.6]` lands both ends on that shot's own 0.6s frame, so
+the loop joins itself — measured at **5.4/255** mean difference between the
+first and last frame, which is one frame's worth of drift in a slow orbit. Each
+`offset` is the previous chain length minus the 0.6s dissolve; change the
+durations and all three move.
 
-The palindrome is close to free. The reversed half is the same pictures in the
-other order, so it compresses against the forward half — the terracotta corner
-went from 97,401 to 98,209 bytes, **0.8%** for twice the running time and a
-loop point you cannot see.
+**Why crf 30.** Three scenes and three dissolves cost about three times a
+single shot, and dissolves are expensive to encode. Compared at 1:1 on a
+panning frame, crf 28 (548 KB), 30 (433 KB) and 32 (341 KB) are very close;
+30 holds the Peranakan tilework as well as 28 does for 21% less, and the hero
+sits behind a scrim at `saturate(0.78)` which hides more again. **433 KB.**
 
-Adding a fourth shot is one entry in `data/hero.js` and nothing else. Removing
-all but one turns the rotation off by itself: `site.js` only picks when there
-is more than one to pick from.
+Build it from the master, not from `assets/video/joo-chiat.mp4`, and in one
+pass rather than encoding the shots first — otherwise the dissolves are a
+second generation on top of an already-compressed copy.
+
+Adding or swapping a shot means re-running that one command. There is no data
+file and nothing in `site.js` to change: the reel is decided at encode time.
 
 The video is not cache-stamped — `tools/bump-cache.py` only fingerprints CSS,
 JS and the data files. GitHub Pages serves it with `max-age=600`, so a returning
