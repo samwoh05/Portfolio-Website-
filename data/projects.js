@@ -236,7 +236,6 @@ window.PROJECTS_DATA = {
       "filmPoster": "assets/video/nativity.jpg",
       "filmW": 1920,
       "filmH": 1080,
-      "filmCaption": "Twenty-three seconds of the site \u2014 the front door, the three languages, the ministries. Sound on.",
       "detail": [
         "A website for the Church of the Nativity of the Blessed Virgin Mary, built from scratch in HTML, CSS and JavaScript \u2014 no framework and no build step, the same way this portfolio is built. It is live at nativitybvm.sg. The home page leads with the three things someone is most often there to find: Confession, Mass Timings and Holy Hour, as buttons in the hero rather than items buried in a menu.",
         "The whole site runs in English, Chinese and Tamil, and picking a language does not hand the page to a translation widget. The navigation, the headings and the Mass timings table all re-render together, so \u201cMass Timings\u201d becomes \u5f25\u6492\u65f6\u95f4 and \u0ba4\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bb2\u0bbf \u0ba8\u0bc7\u0bb0\u0b99\u0bcd\u0b95\u0bb3\u0bcd and the table underneath follows it. The timings say which language each Mass is said in, and that column translates too \u2014 a Tamil reader sees \u0b86\u0b99\u0bcd\u0b95\u0bbf\u0bb2\u0bae\u0bcd and \u0b9a\u0bc0\u0ba9 \u0bae\u0bc6\u0bbe\u0bb4\u0bbf, which is the detail that decides whether a 9:30 is any use to them.",
