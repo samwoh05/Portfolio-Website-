@@ -2794,6 +2794,36 @@ a.label::before,
 
 
 /* ==========================================================================
+   A film of the project, on its own page.
+
+   Unlike the hero loop this one is meant to be watched: it keeps its
+   controls and its sound, so it is sized and framed like a photograph in the
+   gallery rather than hidden behind a scrim. The aspect box is what stops the
+   page jumping when a poster-less film finally reports its own shape.
+   ========================================================================== */
+.detail__film {
+  margin: clamp(26px, 4vh, 40px) 0;
+}
+.detail__film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--stock);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.detail__film figcaption {
+  margin-top: 11px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
    Dark theme — the same rooms after dark, not an inversion.
 
    The ground goes to a warm near-black rather than grey, terracotta and

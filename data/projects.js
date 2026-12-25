@@ -9,6 +9,10 @@
      shots   photos for the detail page: { src, alt, caption? }
      links   outbound buttons on the detail page: { label, href }
      cover   the image that follows the cursor on the projects list
+     film    a film of the project, served from this site. Shown on the detail
+             page with controls and sound, and `preload="none"` so nobody who
+             scrolls past pays for it. filmPoster, filmW, filmH and
+             filmCaption go with it; the width and height reserve its space.
      beats   [label, text] pairs on the detail page. The last one on a
              written-up project is "What it was for": the same work described
              for someone hiring a marketer rather than an engineer. It is the
@@ -210,6 +214,84 @@ window.PROJECTS_DATA = {
       ],
       "href": "https://github.com/samwoh05/Portfolio-Website-",
       "cover": "assets/img/covers/portfolio.svg"
+    },
+    {
+      "slug": "nativity-church",
+      "title": "Nativity Church Website",
+      "year": "2026",
+      "role": "Design & Build",
+      "org": "Nativity Church, Singapore",
+      "blurb": "A parish website built from scratch \u2014 Mass timings, sacraments and thirty-three ministries, the whole of it in English, Chinese and Tamil. Live at nativitybvm.sg.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Multilingual",
+        "No Build Step"
+      ],
+      "href": "https://nativitybvm.sg",
+      "cover": "assets/img/covers/nativity.webp",
+      "expansion": "Church of the Nativity of the Blessed Virgin Mary",
+      "film": "assets/video/nativity.mp4",
+      "filmPoster": "assets/video/nativity.jpg",
+      "filmW": 1920,
+      "filmH": 1080,
+      "filmCaption": "Twenty-three seconds of the site \u2014 the front door, the three languages, the ministries. Sound on.",
+      "detail": [
+        "A website for the Church of the Nativity of the Blessed Virgin Mary, built from scratch in HTML, CSS and JavaScript \u2014 no framework and no build step, the same way this portfolio is built. It is live at nativitybvm.sg. The home page leads with the three things someone is most often there to find: Confession, Mass Timings and Holy Hour, as buttons in the hero rather than items buried in a menu.",
+        "The whole site runs in English, Chinese and Tamil, and picking a language does not hand the page to a translation widget. The navigation, the headings and the Mass timings table all re-render together, so \u201cMass Timings\u201d becomes \u5f25\u6492\u65f6\u95f4 and \u0ba4\u0bbf\u0bb0\u0bc1\u0baa\u0bcd\u0baa\u0bb2\u0bbf \u0ba8\u0bc7\u0bb0\u0b99\u0bcd\u0b95\u0bb3\u0bcd and the table underneath follows it. The timings say which language each Mass is said in, and that column translates too \u2014 a Tamil reader sees \u0b86\u0b99\u0bcd\u0b95\u0bbf\u0bb2\u0bae\u0bcd and \u0b9a\u0bc0\u0ba9 \u0bae\u0bc6\u0bbe\u0bb4\u0bbf, which is the detail that decides whether a 9:30 is any use to them.",
+        "Thirty-three ministries, each with its own card and crest \u2014 the Seraphim Choir, the Lectors, the AV Team, Care for Creation, the Teochew Choir, the St Elizabeth Ann Seton Bereavement Ministry \u2014 under a line that states the page\u2019s job plainly: we\u2019ll connect you with the right team. The count runs up to thirty-three as the section arrives, which is a small thing that makes a number read as a community rather than a statistic."
+      ],
+      "shots": [
+        {
+          "src": "assets/img/projects/nativity-hero.webp",
+          "title": "The front door",
+          "caption": "Confession, Mass Timings and Holy Hour sit in the hero as buttons, ahead of the menu. The language switch is in the navigation beside Donate.",
+          "alt": "The Nativity Church home page: the church facade and Marian statue behind the words Nativity Church, with Confession, Mass Timings and Holy Hour buttons"
+        },
+        {
+          "src": "assets/img/projects/nativity-languages.webp",
+          "title": "Three languages, one switch",
+          "caption": "English, \u4e2d\u6587 and \u0ba4\u0bae\u0bbf\u0bb4\u0bcd. The whole page changes with it, not just the body text.",
+          "alt": "The Mass timings table in English with the language menu open, offering English, Chinese and Tamil"
+        },
+        {
+          "src": "assets/img/projects/nativity-tamil.webp",
+          "title": "The same page in Tamil",
+          "caption": "Navigation, heading and the table together. The right-hand column still says which language each Mass is in \u2014 in Tamil.",
+          "alt": "The same Mass timings page rendered in Tamil, with the navigation and headings translated"
+        },
+        {
+          "src": "assets/img/projects/nativity-ministries.webp",
+          "title": "Thirty-three ways in",
+          "caption": "Every ministry as a card with its own crest, under a promise: we\u2019ll connect you with the right team.",
+          "alt": "A ministries section counting thirty-three, with cards for the Seraphim Choir, Lectors, Care for Creation, the AV Team and the Teochew Choir"
+        }
+      ],
+      "links": [
+        {
+          "label": "Visit nativitybvm.sg",
+          "href": "https://nativitybvm.sg"
+        }
+      ],
+      "beats": [
+        [
+          "Brief",
+          "A website for a Singapore parish whose congregation worships in more than one language: Mass timings, sacraments, pastoral services and thirty-three ministries, all of it needing to be findable in a hurry."
+        ],
+        [
+          "My Contributions",
+          "All of it. Design and build, from an empty folder to a live domain, in hand-written HTML, CSS and JavaScript \u2014 including the language system that swaps the entire page between English, Chinese and Tamil."
+        ],
+        [
+          "The call",
+          "Three buttons in the hero, ahead of everything else: Confession, Mass Timings, Holy Hour. A parish website is rarely browsed. It is checked, usually for one fact, usually by somebody about to leave the house."
+        ],
+        [
+          "What it was for",
+          "A church door is open on Sunday morning. The website is the door for the six days in between, and for the person who has not yet worked up to walking through the real one. The film puts it in a line: every church has a door, and this one opens online."
+        ]
+      ]
     }
   ]
 };

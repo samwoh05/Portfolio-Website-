@@ -117,6 +117,29 @@
     }
   }
 
+  /* A film of the project itself, served from this site rather than embedded
+     from someone else's. It is the whole point of a page about a website:
+     a visitor can watch the thing work instead of reading that it does.
+
+     preload="none" so a 6 MB file is not downloaded by anyone who scrolls
+     past; the poster carries the page until they press play. It keeps its
+     controls and its sound, because unlike the hero loop this one is here to
+     be watched rather than to sit behind type. */
+  var filmHtml = "";
+  if (p.film) {
+    filmHtml =
+      '<figure class="detail__film">' +
+        '<video controls preload="none" playsinline' +
+          (p.filmPoster ? ' poster="' + esc(p.filmPoster) + '"' : "") +
+          (p.filmW && p.filmH ? ' width="' + esc(p.filmW) + '" height="' + esc(p.filmH) + '"' : "") +
+          '><source src="' + esc(p.film) + '" type="video/mp4">' +
+          "Your browser can't play this film. " +
+          '<a href="' + esc(p.film) + '">Download it instead</a>.' +
+        "</video>" +
+        (p.filmCaption ? "<figcaption>" + esc(p.filmCaption) + "</figcaption>" : "") +
+      "</figure>";
+  }
+
   var linksHtml = (p.links || []).length
     ? '<div class="detail__links">' + p.links.map(function (l) {
         var ext = /^https?:/i.test(l.href || "");
@@ -144,7 +167,7 @@
       factsHtml +
     "</header>" +
 
-    '<div class="detail__body reveal">' + beatsHtml + reelHtml + bodyHtml + tagsHtml + linksHtml + "</div>" +
+    '<div class="detail__body reveal">' + beatsHtml + filmHtml + reelHtml + bodyHtml + tagsHtml + linksHtml + "</div>" +
 
     shotsHtml +
 

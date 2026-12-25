@@ -317,7 +317,9 @@ bottom, because a dead end should be worth landing on.
 | Sets | Joo Chiat 12 · NE Tour 11 · MSP 9 · Earlier 6 · Holy Land 1 |
 | Cameras | Sony A7 III 23 · Canon R50 9 · iPhone 17 Pro Max 4 · Digital Camera 2 · iPhone 12 Pro 1 |
 | Item fields | `type, group, src, poster, w, h, camera, lens, edit, alt` |
-| Projects | S.O.N.I.C (2024) · NYP Open House (2024) · Mini Python Games (2025) · This Portfolio (2026) |
+| Projects | S.O.N.I.C (2024) · NYP Open House (2024) · Mini Python Games (2025) · This Portfolio (2026) · Nativity Church Website (2026) |
+| Written up | Three of the five have a detail page at `project.html?p=slug`: S.O.N.I.C, NYP Open House and Nativity Church. The other two link straight out to GitHub, which is what `detail` being absent means |
+| The one with a film | Nativity Church. `data/projects.js` gained `film`, `filmPoster`, `filmW`, `filmH` and `filmCaption`, and `project-detail.js` renders them — it could only embed an Instagram reel before. A page about a website ought to let you watch the website work |
 | Courses | Two, both real and both carrying the certificate itself: *Marketing and Consumer Behaviour*, Alison, CPD certified, December 2026, no. 3772-60010941 — and *Digital Marketing Tools and Techniques*, Simplilearn SkillUp, June 2026, no. 10333384 |
 | Verification | The Alison card links to the issuer's own check, `alison.com/verify/1b76f4bc73`, which a reader confirms without taking the picture on trust. The Simplilearn card links to LinkedIn |
 | Kept off | An SCDF *Responders Plus Programme* certificate was added here and taken out again. It is a real credential, but it is emergency response in a section called *Learning the market* — the one card on the rail that would not have answered the heading above it. If it earns a place on the site it belongs in the About, not here |
@@ -329,7 +331,15 @@ bottom, because a dead end should be worth landing on.
 |---|---:|---:|---:|
 | Joo Chiat Mini Vlog | 3:24 | 497.6 MB | 19.3 MB |
 | Holy Land Trip '23 | 0:31 | 268.5 MB | 7.5 MB |
-| Hero loop (cut from Joo Chiat) | 0:04 | — | 179 KB |
+| Nativity Church promo | 0:23 | 13.6 MB | **5.8 MB** |
+| Hero reel (three shots, cut from Joo Chiat) | 0:12 | — | 423 KB |
+
+The Nativity film is the only one on the site with sound that matters, and the
+only one a visitor presses play on rather than finding already running. It
+keeps 1080p where the others are cut down, because it is a film *of a website*
+— drop the resolution and the Mass timings stop being readable, which is the
+whole thing it is there to show. `preload="none"`, so nobody who scrolls past
+the page pays 5.8 MB for it.
 
 The certificates live in `assets/img/certs/`, both about 31 KB and 900px wide:
 `marketing-consumer-behaviour-alison.webp` (900×636), rendered straight from
@@ -345,8 +355,8 @@ pillarboxed instead of running to twice the height of the row and dragging
 every card beside it up to match. That is what it did when there were three.
 
 Photographs: 37 WebP in `assets/gallery/`, 2.6 MB in total. `assets/img/`
-holds 21 files, 2.2 MB — the About photo, the share card, two certificates,
-four covers and ten project stills. The first four frames load eagerly and the rest
+holds 28 files, 2.6 MB — the About photo, the share card, two certificates,
+five covers and fourteen project stills. The first four frames load eagerly and the rest
 lazily; every frame carries its own aspect ratio so nothing jumps as it arrives.
 
 ### Access
@@ -622,7 +632,14 @@ visitor picks up a replacement within ten minutes rather than instantly.
 ## Video
 
 Films live in `assets/video/` as web-encoded MP4 with a poster frame beside
-them; the full-quality masters stay in `source/video/` and are never deployed.
+them; the full-quality masters stay in `source/video/`, which is gitignored and
+never deployed.
+
+A film attached to a **project** rather than the gallery goes in
+`data/projects.js` as `film`, with `filmPoster`, `filmW`, `filmH` and
+`filmCaption` beside it. `project-detail.js` renders it with controls, sound
+and `preload="none"`. Give it the width and height: they reserve its space so
+the page does not jump when the poster arrives.
 
 ```bash
 FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
